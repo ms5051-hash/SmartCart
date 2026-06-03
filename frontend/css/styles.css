@@ -1,0 +1,240 @@
+:root {
+  --bg:#faf7f2;
+  --card:#ffffff;
+  --ink:#1a1a1a;
+  --muted:#888;
+  --accent:#2d6a4f;
+  --accent2:#95d5b2;
+  --danger:#e63946;
+  --border:#e8e4dc;
+  --shadow:0 2px 12px rgba(0,0,0,0.07);
+}
+
+* { box-sizing:border-box; margin:0; padding:0; }
+
+body {
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  min-height:100vh;
+  padding:2rem 1rem;
+}
+
+.container {
+  max-width:900px;
+  margin:0 auto;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:24px;
+  box-shadow:var(--shadow);
+  padding:2rem;
+}
+
+h1 {
+  font-family:'Playfair Display',serif;
+  font-size:2.4rem;
+  margin-bottom:.25rem;
+}
+
+.subtitle {
+  color:var(--muted);
+  margin-bottom:1.75rem;
+}
+
+.budget-card,
+.add-form,
+.summary,
+.grocery-item,
+.list-header {
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:18px;
+}
+
+.budget-card,
+.add-form,
+.summary {
+  padding:1.25rem 1.5rem;
+  margin-bottom:1.25rem;
+}
+
+.budget-card {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(180px,1fr));
+  gap:1rem;
+}
+
+label {
+  display:block;
+  color:var(--muted);
+  margin-bottom:.5rem;
+  font-size:.95rem;
+}
+
+.budget-display,
+.budget-edit input,
+.form-row input {
+  width:100%;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:#fff;
+  color:var(--ink);
+  padding:.9rem 1rem;
+  font-size:1rem;
+}
+
+.budget-display {
+  min-height:3rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+}
+
+.budget-edit {
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:.75rem;
+}
+
+.form-row {
+  display:grid;
+  grid-template-columns:1.8fr 1fr 0.8fr;
+  gap:.75rem;
+  margin-bottom:1rem;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance:none;
+  margin:0;
+}
+
+.btn-sm,
+.btn-add,
+.btn-icon {
+  border:none;
+  border-radius:14px;
+  cursor:pointer;
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+
+.btn-sm,
+.btn-add {
+  background:var(--accent);
+  color:#fff;
+  padding:.95rem 1.1rem;
+  font-weight:700;
+}
+
+.btn-add {
+  width:100%;
+  margin-top:.5rem;
+}
+
+.btn-sm:hover,
+.btn-add:hover,
+.btn-icon:hover {
+  transform:translateY(-1px);
+}
+
+.btn-icon {
+  width:2.4rem;
+  height:2.4rem;
+  display:grid;
+  place-items:center;
+  background:rgba(230,57,70,.12);
+  color:var(--danger);
+}
+
+.list-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:1.1rem 1.5rem;
+  margin-bottom:.9rem;
+}
+
+.item-count,
+.summary-row span {
+  color:var(--muted);
+}
+
+.grocery-list {
+  display:grid;
+  gap:.75rem;
+  margin-bottom:1.25rem;
+}
+
+.grocery-item {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  padding:1rem 1.25rem;
+  background:#fff;
+  border:1px solid var(--border);
+}
+
+.grocery-item.checked {
+  opacity:.7;
+}
+
+.item-row {
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  flex:1;
+  cursor:pointer;
+}
+
+.item-row input[type="checkbox"] {
+  width:1.15rem;
+  height:1.15rem;
+}
+
+.item-meta {
+  display:flex;
+  flex-direction:column;
+  gap:.2rem;
+}
+
+.item-meta strong {
+  font-size:1rem;
+}
+
+.item-meta span {
+  color:var(--muted);
+  font-size:.95rem;
+}
+
+.item-actions {
+  display:flex;
+  align-items:center;
+  gap:.75rem;
+}
+
+.item-total {
+  font-weight:700;
+}
+
+.summary-row {
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:.75rem;
+}
+
+.summary-row.total {
+  font-size:1.1rem;
+  font-weight:700;
+}
+
+.empty-state {
+  padding:2rem;
+  border:1px dashed var(--border);
+  border-radius:18px;
+  text-align:center;
+  color:var(--muted);
+}
+
+/* KEEP ALL YOUR EXISTING CSS BELOW */

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grocery List</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+
+<body>
+<div class="container">
+  <h1>🛒 My Grocery List</h1>
+  <p class="subtitle">Plan your shop, track your budget</p>
+
+  <!-- Budget Card -->
+  <div class="budget-card" id="budgetCard">
+    <div>
+      <label>Current Total</label>
+      <div class="budget-display" id="totalDisplay">$0.00</div>
+    </div>
+
+    <div>
+      <label>Budget</label>
+      <div class="budget-edit">
+        <input type="number" id="budgetInput" placeholder="100" min="0" step="0.01" />
+        <button class="btn-sm" onclick="updateBudget()">Set</button>
+      </div>
+    </div>
+
+    <div>
+      <label>Remaining</label>
+      <div class="budget-display" id="remainingDisplay">$100.00</div>
+    </div>
+  </div>
+
+  <!-- Add Item -->
+  <div class="add-form">
+    <h2>Add Item</h2>
+    <div class="form-row">
+      <input type="text" id="itemName" placeholder="Item name" />
+      <input type="number" id="itemPrice" placeholder="$0.00" min="0" step="0.01" />
+      <input type="number" id="itemQuantity" placeholder="Qty" min="1" value="1" />
+    </div>
+    <button class="btn-add" onclick="addItem()">+ Add to List</button>
+  </div>
+
+  <!-- List -->
+  <div class="list-header">
+    <h2>Items</h2>
+    <span class="item-count" id="itemCount">0 items</span>
+  </div>
+
+  <div class="grocery-list" id="groceryList"></div>
+
+  <!-- Summary -->
+  <div class="summary" id="summary" style="display:none">
+    <div class="summary-row"><span>Items</span><span id="summaryCount">0</span></div>
+    <div class="summary-row"><span>Checked off</span><span id="summaryChecked">0</span></div>
+    <div class="summary-row total">
+      <span>Total</span>
+      <span id="summaryTotal">$0.00</span>
+    </div>
+  </div>
+</div>
+
+<!-- JavaScript -->
+<script src="/static/js/app.js"></script>
+</body>
+</html>
